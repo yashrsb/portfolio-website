@@ -1,4 +1,5 @@
 import { useIntersectionObserver } from '../../../hooks';
+import { useTranslation } from 'react-i18next';
 import { CompanyLink } from '../../common';
 import styles from './Timeline.module.css';
 
@@ -20,6 +21,7 @@ import styles from './Timeline.module.css';
  * @param {string} [props.className] - Additional CSS classes
  */
 function Timeline({ events = [], className = '' }) {
+  const { t } = useTranslation();
   const { ref, isVisible } = useIntersectionObserver({ threshold: 0.1 });
 
   if (!events.length) {
@@ -29,7 +31,7 @@ function Timeline({ events = [], className = '' }) {
   const classNames = [styles.timeline, className].filter(Boolean).join(' ');
 
   return (
-    <div ref={ref} className={classNames} role="list" aria-label="Timeline">
+    <div ref={ref} className={classNames} role="list" aria-label={t('commandPalette.timeline.label')}>
       {events.map((event, index) => (
         <div
           key={`${event.company}-${index}`}

@@ -1,5 +1,6 @@
 ﻿import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/ThemeContext';
 import { useProfile, useSocial } from '../../hooks';
 import {
@@ -8,13 +9,6 @@ import {
   CATEGORY_ICONS,
 } from './commands';
 import styles from './CommandPalette.module.css';
-
-const CATEGORY_LABELS = {
-  Navigation: 'Navigation',
-  Appearance: 'Appearance',
-  Actions: 'Actions',
-  Social: 'Social',
-};
 
 function Icon({ children, size = 16 }) {
   return (
@@ -197,6 +191,7 @@ function getCommandIcon(command) {
 
 function CommandPalette({ isOpen, onClose }) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { theme, preference, setPreference } = useTheme();
   const { profile, loading: profileLoading } = useProfile();
   const { socialLinks, loading: socialLoading } = useSocial();
@@ -367,12 +362,12 @@ function CommandPalette({ isOpen, onClose }) {
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-label="Command palette"
+        aria-label={t('commandPalette.dialogLabel')}
         data-command-palette="true"
       >
         <div className={styles.header}>
           <label htmlFor="command-search" className={styles.searchLabel}>
-            Search commands
+            {t('commandPalette.searchLabel')}
           </label>
           <div className={styles.searchWrapper}>
             <span className={styles.searchIcon} aria-hidden="true">
@@ -383,7 +378,7 @@ function CommandPalette({ isOpen, onClose }) {
               id="command-search"
               type="search"
               className={styles.searchInput}
-              placeholder="Search pages, actions, and more..."
+              placeholder={t('commandPalette.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               autoComplete="off"
@@ -406,7 +401,7 @@ function CommandPalette({ isOpen, onClose }) {
           id="command-results"
           className={styles.results}
           role="listbox"
-          aria-label="Commands"
+          aria-label={t('commandPalette.resultsLabel')}
         >
           {visibleCommands.length === 0 ? (
             <div className={styles.emptyState}>
@@ -415,8 +410,8 @@ function CommandPalette({ isOpen, onClose }) {
               </span>
               <p className={styles.emptyText}>
                 {searchQuery
-                  ? `No commands match “${searchQuery}”`
-                  : 'No commands available'}
+                  ? t('commandPalette.emptyWithQuery', { query: searchQuery })
+                  : t('commandPalette.emptyWithoutQuery')}
               </p>
             </div>
           ) : (
@@ -427,10 +422,10 @@ function CommandPalette({ isOpen, onClose }) {
                     {renderIcon(CATEGORY_ICONS[category] || 'external', 14)}
                   </span>
                   <span className={styles.categoryLabel}>
-                    {CATEGORY_LABELS[category] || category}
+                    {t(`commandPalette.category.${category.toLowerCase()}`, { defaultValue: category })}
                   </span>
                 </div>
-                <div className={styles.categoryItems} role="group" aria-label={CATEGORY_LABELS[category] || category}>
+                <div className={styles.categoryItems} role="group" aria-label={t(`commandPalette.category.${category.toLowerCase()}`, { defaultValue: category })}>
                   {groupedCommands[category].map((command) => {
                     const globalIndex = visibleCommands.findIndex(
                       (c) => c.id === command.id,
@@ -473,7 +468,7 @@ function CommandPalette({ isOpen, onClose }) {
                           ) : null}
                         </div>
                         {command.isActive ? (
-                          <span className={styles.itemActiveBadge} aria-label="Currently selected">
+                          <span className={styles.itemActiveBadge} aria-label={t('commandPalette.badge.currentlySelected')}>
                             <svg
                               className={styles.checkmark}
                               width="12"
@@ -488,7 +483,7 @@ function CommandPalette({ isOpen, onClose }) {
                             >
                               <polyline points="20 6 9 17 4 12" />
                             </svg>
-                            Current
+                            {t('commandPalette.badge.current')}
                           </span>
                         ) : null}
                       </div>
@@ -504,15 +499,15 @@ function CommandPalette({ isOpen, onClose }) {
           <span className={styles.footerHint}>
             <kbd className={styles.footerKey}>↑</kbd>
             <kbd className={styles.footerKey}>↓</kbd>
-            Navigate
+            {t('commandPalette.footer.navigate')}
           </span>
           <span className={styles.footerHint}>
             <kbd className={styles.footerKey}>Enter</kbd>
-            Run
+            {t('commandPalette.footer.run')}
           </span>
           <span className={styles.footerHint}>
             <kbd className={styles.footerKey}>Esc</kbd>
-            Close
+            {t('commandPalette.footer.close')}
           </span>
         </div>
       </div>

@@ -292,5 +292,57 @@
   },
   "errors": {
     "failedToLoad": "लोड नहीं हो सका"
+  },
+  "commandPalette": {
+    "dialogLabel": "कमांड पैलेट",
+    "searchLabel": "कमांड खोजें",
+    "searchPlaceholder": "पेज, क्रियाएं और अधिक खोजें...",
+    "emptyWithQuery": "{{query}} से कोई कमांड नहीं मिला",
+    "emptyWithoutQuery": "कोई कमांड उपलब्ध नहीं",
+    "category": {
+      "navigation": "नेविगेशन",
+      "appearance": "दिखावट",
+      "actions": "क्रियाएं",
+      "social": "सोशल"
+    },
+    "footer": {
+      "navigate": "नेविगेट करें",
+      "run": "चलाएं",
+      "close": "बंद करें"
+    },
+    "badge": {
+      "currentlySelected": "वर्तमान में चयनित",
+      "current": "वर्तमान"
+    },
+    "goToPage": "{{page}} पेज पर जाएं",
+    "theme": {
+      "light": "लाइट थीम",
+      "dark": "डार्क थीम",
+      "system": "सिस्टम थीम",
+      "lightDesc": "लाइट थीम पर स्विच करें",
+      "darkDesc": "डार्क थीम पर स्विच करें",
+      "systemDesc": "सिस्टम प्राथमिकता का उपयोग करें"
+    },
+    "resume": {
+      "title": "रिज़्यूमे खोलें",
+      "description": "रिज़्यूमे देखें या डाउनलोड करें"
+    },
+    "social": {
+      "open": "{{platform}} खोलें",
+      "visit": "{{platform}} पर जाएं"
+    },
+    "resultsLabel": "कमांड",
+    "themeSelector": {
+      "triggerLabel": "थीम प्राथमिकताएं",
+      "popoverLabel": "थीम प्राथमिकताएं",
+      "title": "थीम",
+      "light": "लाइट",
+      "dark": "डार्क",
+      "system": "सिस्टम",
+      "themeSuffix": "थीम"
+    },
+    "timeline": {
+      "label": "टाइमलाइन"
+    }
   }
 }

@@ -1,4 +1,5 @@
-﻿import { describe, it, expect, vi } from 'vitest';
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest';
+import i18n from 'i18next';
 import {
   createNavigationCommands,
   createThemeCommands,
@@ -7,6 +8,10 @@ import {
 } from './commands';
 
 describe('commandPalette commands', () => {
+  beforeEach(() => {
+    i18n.changeLanguage('en');
+  });
+
   it('creates navigation commands', () => {
     const navigate = vi.fn();
     const cmds = createNavigationCommands(navigate);
@@ -14,6 +19,33 @@ describe('commandPalette commands', () => {
     expect(cmds.find((c) => c.id === 'nav-/')).toBeTruthy();
     cmds[0].action();
     expect(navigate).toHaveBeenCalled();
+  });
+
+  it('renders English navigation labels', () => {
+    const navigate = vi.fn();
+    const cmds = createNavigationCommands(navigate);
+    const home = cmds.find((c) => c.id === 'nav-/');
+    const about = cmds.find((c) => c.id === 'nav-/about');
+    expect(home.title).toBe('Home');
+    expect(about.title).toBe('About');
+  });
+
+  it('renders Hindi navigation labels after language switch', () => {
+    i18n.changeLanguage('hi');
+    const navigate = vi.fn();
+    const cmds = createNavigationCommands(navigate);
+    const home = cmds.find((c) => c.id === 'nav-/');
+    const about = cmds.find((c) => c.id === 'nav-/about');
+    expect(home.title).toBe('होम');
+    expect(about.title).toBe('परिचय');
+  });
+
+  it('keeps navigation identifiers and routes unchanged', () => {
+    const navigate = vi.fn();
+    const cmds = createNavigationCommands(navigate);
+    expect(cmds.find((c) => c.id === 'nav-/')).toBeTruthy();
+    expect(cmds.find((c) => c.id === 'nav-/about')).toBeTruthy();
+    expect(cmds.find((c) => c.id === 'nav-/contact')).toBeTruthy();
   });
 
   it('marks active theme by preference', () => {

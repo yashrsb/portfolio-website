@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, beforeEach, vi } from 'vitest';
+﻿import { describe, it, expect, beforeEach } from 'vitest';
 import i18n, { LANGUAGE_STORAGE_KEY, SUPPORTED_LANGUAGES } from './index';
 
 describe('i18n configuration', () => {

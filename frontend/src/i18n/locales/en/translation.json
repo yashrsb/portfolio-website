@@ -292,5 +292,57 @@
   },
   "errors": {
     "failedToLoad": "Failed to load"
+  },
+  "commandPalette": {
+    "dialogLabel": "Command palette",
+    "searchLabel": "Search commands",
+    "searchPlaceholder": "Search pages, actions, and more...",
+    "emptyWithQuery": "No commands match {{query}}",
+    "emptyWithoutQuery": "No commands available",
+    "category": {
+      "navigation": "Navigation",
+      "appearance": "Appearance",
+      "actions": "Actions",
+      "social": "Social"
+    },
+    "footer": {
+      "navigate": "Navigate",
+      "run": "Run",
+      "close": "Close"
+    },
+    "badge": {
+      "currentlySelected": "Currently selected",
+      "current": "Current"
+    },
+    "goToPage": "Go to {{page}} page",
+    "theme": {
+      "light": "Light Theme",
+      "dark": "Dark Theme",
+      "system": "System Theme",
+      "lightDesc": "Switch to light theme",
+      "darkDesc": "Switch to dark theme",
+      "systemDesc": "Use system preference"
+    },
+    "resume": {
+      "title": "Open Resume",
+      "description": "View or download resume"
+    },
+    "social": {
+      "open": "Open {{platform}}",
+      "visit": "Visit {{platform}}"
+    },
+    "resultsLabel": "Commands",
+    "themeSelector": {
+      "triggerLabel": "Theme preferences",
+      "popoverLabel": "Theme preferences",
+      "title": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "themeSuffix": "theme"
+    },
+    "timeline": {
+      "label": "Timeline"
+    }
   }
 }
