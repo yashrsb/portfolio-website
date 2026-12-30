@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './ThemeSelector.module.css';
 
 /**
@@ -61,9 +62,9 @@ const ICONS = {
 };
 
 const OPTIONS = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-  { value: 'system', label: 'System' },
+  { value: 'light', labelKey: 'commandPalette.themeSelector.light' },
+  { value: 'dark', labelKey: 'commandPalette.themeSelector.dark' },
+  { value: 'system', labelKey: 'commandPalette.themeSelector.system' },
 ];
 
 /**
@@ -80,6 +81,7 @@ const OPTIONS = [
  * @param {string} [props.className] - Additional CSS classes.
  */
 function ThemeSelector({ preference, onPreferenceChange, className = '' }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
   const popoverRef = useRef(null);
@@ -138,7 +140,7 @@ function ThemeSelector({ preference, onPreferenceChange, className = '' }) {
       <button
         type="button"
         className={styles.trigger}
-        aria-label="Theme preferences"
+        aria-label={t('commandPalette.themeSelector.triggerLabel')}
         aria-expanded={isOpen}
         aria-controls="theme-popover"
         aria-haspopup="true"
@@ -155,10 +157,10 @@ function ThemeSelector({ preference, onPreferenceChange, className = '' }) {
           ref={popoverRef}
           className={styles.popover}
           role="menu"
-          aria-label="Theme preferences"
+        aria-label={t('commandPalette.themeSelector.popoverLabel')}
         >
           <div className={styles.popoverHeader} aria-hidden="true">
-            <span className={styles.popoverTitle}>Theme</span>
+            <span className={styles.popoverTitle}>{t('commandPalette.themeSelector.title')}</span>
           </div>
           <div className={styles.options} role="none">
             {OPTIONS.map((opt) => {
@@ -169,14 +171,14 @@ function ThemeSelector({ preference, onPreferenceChange, className = '' }) {
                   type="button"
                   role="menuitemradio"
                   aria-checked={isActive}
-                  aria-label={`${opt.label} theme`}
+                  aria-label={t(opt.labelKey, { defaultValue: opt.labelKey }) + ' ' + t('commandPalette.themeSelector.themeSuffix')}
                   className={`${styles.option} ${isActive ? styles.optionActive : ''}`}
                   onClick={() => handleSelect(opt.value)}
                 >
                   <span className={styles.optionIcon} aria-hidden="true">
                     {ICONS[opt.value]}
                   </span>
-                  <span className={styles.optionLabel}>{opt.label}</span>
+                  <span className={styles.optionLabel}>{t(opt.labelKey, { defaultValue: opt.labelKey })}</span>
                   {isActive && (
                     <span className={styles.checkmark} aria-hidden="true">
                       <svg

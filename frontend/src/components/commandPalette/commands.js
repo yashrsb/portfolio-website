@@ -1,17 +1,19 @@
-﻿/**
+﻿import i18n from '../../i18n';
+
+/**
  * Command registry for the Command Palette.
  * Commands are grouped by category and can be filtered/searched.
  */
 
 const NAVIGATION_ITEMS = [
-  { label: 'Home', path: '/', icon: 'home', keywords: ['home', 'landing'] },
-  { label: 'About', path: '/about', icon: 'about', keywords: ['about', 'bio', 'profile'] },
-  { label: 'Experience', path: '/experience', icon: 'experience', keywords: ['experience', 'work', 'career', 'jobs'] },
-  { label: 'Skills', path: '/skills', icon: 'skills', keywords: ['skills', 'tech', 'stack', 'technologies'] },
-  { label: 'Projects', path: '/projects', icon: 'projects', keywords: ['projects', 'portfolio', 'work', 'apps'] },
-  { label: 'Blog', path: '/blog', icon: 'blog', keywords: ['blog', 'posts', 'articles', 'writing'] },
-  { label: 'Education', path: '/education', icon: 'education', keywords: ['education', 'school', 'university', 'degree'] },
-  { label: 'Contact', path: '/contact', icon: 'contact', keywords: ['contact', 'email', 'message', 'reach'] },
+  { labelKey: 'nav.home', path: '/', icon: 'home', keywords: ['home', 'landing'] },
+  { labelKey: 'nav.about', path: '/about', icon: 'about', keywords: ['about', 'bio', 'profile'] },
+  { labelKey: 'nav.experience', path: '/experience', icon: 'experience', keywords: ['experience', 'work', 'career', 'jobs'] },
+  { labelKey: 'nav.skills', path: '/skills', icon: 'skills', keywords: ['skills', 'tech', 'stack', 'technologies'] },
+  { labelKey: 'nav.projects', path: '/projects', icon: 'projects', keywords: ['projects', 'portfolio', 'work', 'apps'] },
+  { labelKey: 'nav.blog', path: '/blog', icon: 'blog', keywords: ['blog', 'posts', 'articles', 'writing'] },
+  { labelKey: 'nav.education', path: '/education', icon: 'education', keywords: ['education', 'school', 'university', 'degree'] },
+  { labelKey: 'nav.contact', path: '/contact', icon: 'contact', keywords: ['contact', 'email', 'message', 'reach'] },
 ];
 
 function safeExternalUrl(url) {
@@ -32,15 +34,18 @@ function safeExternalUrl(url) {
  * @returns {Array} Navigation commands
  */
 export function createNavigationCommands(navigate) {
-  return NAVIGATION_ITEMS.map((item) => ({
-    id: `nav-${item.path}`,
-    title: item.label,
-    description: `Go to ${item.label} page`,
-    category: 'Navigation',
-    keywords: item.keywords,
-    action: () => navigate(item.path),
-    icon: item.icon,
-  }));
+  return NAVIGATION_ITEMS.map((item) => {
+    const label = i18n.t(item.labelKey, { defaultValue: item.labelKey });
+    return {
+      id: `nav-${item.path}`,
+      title: label,
+      description: i18n.t('commandPalette.goToPage', { page: label, defaultValue: `Go to ${label} page` }),
+      category: 'Navigation',
+      keywords: item.keywords,
+      action: () => navigate(item.path),
+      icon: item.icon,
+    };
+  });
 }
 
 /**
@@ -52,15 +57,15 @@ export function createNavigationCommands(navigate) {
  */
 export function createThemeCommands(_currentTheme, setPreference, preference) {
   const themes = [
-    { id: 'light', label: 'Light', description: 'Switch to light theme', keywords: ['light', 'day', 'bright'] },
-    { id: 'dark', label: 'Dark', description: 'Switch to dark theme', keywords: ['dark', 'night', 'dim'] },
-    { id: 'system', label: 'System', description: 'Use system preference', keywords: ['system', 'auto', 'preference'] },
+    { id: 'light', labelKey: 'commandPalette.theme.light', descriptionKey: 'commandPalette.theme.lightDesc', keywords: ['light', 'day', 'bright'] },
+    { id: 'dark', labelKey: 'commandPalette.theme.dark', descriptionKey: 'commandPalette.theme.darkDesc', keywords: ['dark', 'night', 'dim'] },
+    { id: 'system', labelKey: 'commandPalette.theme.system', descriptionKey: 'commandPalette.theme.systemDesc', keywords: ['system', 'auto', 'preference'] },
   ];
 
   return themes.map((theme) => ({
     id: `theme-${theme.id}`,
-    title: `${theme.label} Theme`,
-    description: theme.description,
+    title: i18n.t(theme.labelKey, { defaultValue: theme.labelKey }),
+    description: i18n.t(theme.descriptionKey, { defaultValue: theme.descriptionKey }),
     category: 'Appearance',
     keywords: theme.keywords,
     action: () => setPreference(theme.id),
@@ -81,8 +86,8 @@ export function createResumeCommand(profile) {
   return [
     {
       id: 'action-resume',
-      title: 'Open Resume',
-      description: 'View or download resume',
+      title: i18n.t('commandPalette.resume.title', { defaultValue: 'Open Resume' }),
+      description: i18n.t('commandPalette.resume.description', { defaultValue: 'View or download resume' }),
       category: 'Actions',
       keywords: ['resume', 'cv', 'download', 'document'],
       action: () => {
@@ -126,8 +131,8 @@ export function createSocialCommands(socialLinks) {
       const platform = (link?.platform || '').toLowerCase();
       return {
         id: `social-${link.id || platform || url}`,
-        title: `Open ${platformLabels[platform] || link.platform || 'Social link'}`,
-        description: `Visit ${platformLabels[platform] || link.platform || 'profile'}`,
+        title: i18n.t('commandPalette.social.open', { platform: platformLabels[platform] || link.platform || 'Social link', defaultValue: `Open {{platform}}` }),
+        description: i18n.t('commandPalette.social.visit', { platform: platformLabels[platform] || link.platform || 'profile', defaultValue: `Visit {{platform}}` }),
         category: 'Social',
         keywords: platformKeywords[platform] || [platform].filter(Boolean),
         action: () => {
